@@ -23,12 +23,20 @@ const testSchema = new mongoose.Schema({
     // Add whatever fields you need
 }, { collection: 'test' }); // Explicitly specify collection name
 
+
+
 const Test = mongoose.model('Test', testSchema);
 
-// POST endpoint to add data
-app.post('/api/test', async (req, res) => {
+app.post('/api/test/post', async (req, res) => {
     try {
-        const newItem = new Test(req.body);
+        // Hardcoded data
+        const hardcodedData = {
+            name: "John Doe",
+            email: "john@example.com",
+            age: 25
+        };
+
+        const newItem = new Test(hardcodedData);
         const savedItem = await newItem.save();
         res.status(201).json(savedItem);
     } catch (error) {
@@ -37,7 +45,7 @@ app.post('/api/test', async (req, res) => {
 });
 
 // GET endpoint to retrieve all data
-app.get('/api/test', async (req, res) => {
+app.get('/api/test/get', async (req, res) => {
     try {
         const items = await Test.find();
         res.json(items);
